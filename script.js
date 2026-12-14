@@ -7,10 +7,8 @@ const ammu = document.querySelector(".ammu");
 const checkboxes = document.querySelectorAll('.invite-box input[type="checkbox"]');
 const music = document.querySelector(".birthday-backsound");
 const bday = document.querySelector("#bday");
-const cry = document.querySelector("#cry");
 const card = document.querySelector(".kartu-ucapan");
 const cardContainer = document.querySelector(".kartu-ucapan .container");
-const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#118ab2", "#c77dff", "#ff8fab"];
 
 const imageFor = (checkbox) => document.querySelector(".party ." + checkbox.value);
 
@@ -40,36 +38,16 @@ startButton.addEventListener("click", () => {
   releaseBalloons(25);
 
   const invited = [...checkboxes].filter((c) => c.checked);
-  const total = checkboxes.length;
 
   setTimeout(() => {
-    if (invited.length === 0) {
-      cry.play();
-      setTimeout(
-        () =>
-          showCard(
-            "Sad Ending",
-            "Nobody was invited... Ammu is celebrating alone. Go back and invite some friends!"
-          ),
-        5000
-      );
-      return;
-    }
     bday.play();
     ammu.classList.add("dance");
     invited.forEach((c) => imageFor(c).classList.add("dance"));
     setTimeout(() => {
-      if (invited.length === total) {
-        showCard(
-          "Happy Ending",
-          "Happy 22nd birthday Ammu! Everyone came to celebrate you. Wishing you a long, healthy, happy and successful year ahead!"
-        );
-      } else {
-        showCard(
-          "Almost Happy Ending",
-          `${invited.length} of ${total} friends made it to the party! The rest are sulking at home because they weren't invited.`
-        );
-      }
+      showCard(
+        "Happy 22nd Birthday Ammu! 🥳🥳🎉🎉",
+        "Thank you so much for always being a wonderful person and a reliable friend that you are. It's always so lovely to be celebrating you! 🥂🎊 We are missing it this year so here's a virtual celebration from us 🎂🎈 Wishing you a healthy year ahead (you better slow down with the monsters and red bulls 🤥) with lots of love, happiness, and funny memories 💕💃🏻"
+      );
     }, 5000);
   }, 2000);
 });
@@ -100,16 +78,19 @@ function releaseBalloons(count) {
 
 // confetti trail behind the mouse / finger
 let lastConfetti = 0;
+const confettiShapes = ["rect", "circle", "triangle", "star", "heart", "streamer", "sparkle", "sparkle"];
+const confettiColors = ["#ff4d6d", "#ffd166", "#06d6a0", "#118ab2", "#c77dff", "#ff8fab", "#ffd700", "#7bdff2"];
 function dropConfetti(x, y) {
   const now = Date.now();
   if (now - lastConfetti < 30) return; // limit how many pieces are made
   lastConfetti = now;
   for (let i = 0; i < 3; i++) {
     const c = document.createElement("span");
-    c.className = "confetti";
-    c.style.left = x + "px";
-    c.style.top = y + "px";
-    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const shape = confettiShapes[Math.floor(Math.random() * confettiShapes.length)];
+    c.className = "confetti " + shape;
+    c.style.left = x + Math.random() * 16 - 8 + "px";
+    c.style.top = y + Math.random() * 16 - 8 + "px";
+    c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
     c.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
     c.style.setProperty("--spin", Math.random() * 720 + "deg");
     document.body.append(c);
