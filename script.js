@@ -78,22 +78,19 @@ inviteButton.addEventListener("click", () => inviteBox.classList.toggle("kotak-u
 inviteDoneButton.addEventListener("click", () => inviteBox.classList.toggle("kotak-undang-active"));
 
 // balloons rising up the screen
+const balloonColors = ["#1e88e5", "#fdd835", "#8e24aa", "#ff6d00", "#e53935", "#43a047", "#ec407a"];
 const stringSvg =
-  '<svg class="balloon-string" viewBox="0 0 20 70"><path d="M10 0 C2 12 18 22 10 35 C2 48 18 58 10 70" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.5"/></svg>';
+  '<svg class="balloon-string" viewBox="0 0 14 30"><path d="M7 0 C1 6 13 10 7 16 C2 21 10 25 6 30" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.3"/></svg>';
 function releaseBalloons(count) {
   for (let i = 0; i < count; i++) {
     const b = document.createElement("div");
     b.className = "balloon";
     b.style.left = Math.random() * 92 + "vw";
-    b.style.setProperty("--c", colors[i % colors.length]);
+    b.style.setProperty("--c", balloonColors[i % balloonColors.length]);
     b.style.animationDuration = 5 + Math.random() * 4 + "s";
     b.style.animationDelay = Math.random() * 2 + "s";
     const scale = 0.8 + Math.random() * 0.5;
-    const face =
-      Math.random() < 0.6
-        ? '<div class="balloon-face"><div class="balloon-smile"></div><div class="balloon-cheeks"></div></div>'
-        : "";
-    b.innerHTML = `<div class="balloon-sway" style="scale:${scale};animation-delay:-${Math.random() * 2}s"><div class="balloon-body">${face}</div>${stringSvg}</div>`;
+    b.innerHTML = `<div class="balloon-sway" style="scale:${scale};animation-delay:-${Math.random() * 2}s"><div class="balloon-body"></div>${stringSvg}</div>`;
     document.body.append(b);
     b.addEventListener("animationend", (e) => {
       if (e.animationName === "balloon-rise") b.remove();
