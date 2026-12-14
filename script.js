@@ -1,242 +1,117 @@
 const start = document.querySelector(".start-button");
-
-const startButton = document.querySelector(".start-button .mulai");
-
-const undangButtonInBox = document.querySelector(".undang-inbox");
-const undangButton = document.querySelector(".undang");
-const kotakUndang = document.querySelector(".invite-box");
-
-const banyu = document.querySelector(".banyu");
-const keysha = document.querySelector(".keysha");
-const ezar = document.querySelector(".ezar");
-const luthfiyah = document.querySelector(".luthfiyah");
-const zahara = document.querySelector(".zahara");
-const checkBanyu = document.querySelector("#banyu");
-const checkKeysha = document.querySelector("#keysha");
-const checkEzar = document.querySelector("#ezar");
-
-const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-
-const audio = document.querySelector("audio");
+const startButton = document.querySelector(".start-celebration");
+const inviteButton = document.querySelector(".invite-friends");
+const inviteDoneButton = document.querySelector(".invite-done");
+const inviteBox = document.querySelector(".invite-box");
+const ammu = document.querySelector(".ammu");
+const checkboxes = document.querySelectorAll('.invite-box input[type="checkbox"]');
+const music = document.querySelector(".birthday-backsound");
 const bday = document.querySelector("#bday");
+const cry = document.querySelector("#cry");
+const card = document.querySelector(".kartu-ucapan");
+const cardContainer = document.querySelector(".kartu-ucapan .container");
+const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#118ab2", "#c77dff", "#ff8fab"];
 
-const kartuUcapan = document.querySelector(".kartu-ucapan");
-const kartuUcapanContainer = document.querySelector(".kartu-ucapan .container");
+const imageFor = (checkbox) => document.querySelector(".party ." + checkbox.value);
+
+// show/hide a friend's picture when ticked
 checkboxes.forEach((checkbox) => {
   checkbox.addEventListener("change", () => {
-    checkboxes[0].checked
-      ? banyu.classList.add("visible")
-      : banyu.classList.remove("visible");
-    checkboxes[1].checked
-      ? keysha.classList.add("visible")
-      : keysha.classList.remove("visible");
-    checkboxes[2].checked
-      ? ezar.classList.add("visible")
-      : ezar.classList.remove("visible");
-    checkboxes[3].checked
-      ? luthfiyah.classList.add("visible")
-      : luthfiyah.classList.remove("visible");
+    imageFor(checkbox).classList.toggle("visible", checkbox.checked);
   });
 });
 
+function showCard(title, message) {
+  card.style.display = "block";
+  cardContainer.innerHTML = "";
+  const h1 = document.createElement("h1");
+  h1.textContent = title;
+  const p = document.createElement("p");
+  p.textContent = message;
+  const btn = document.createElement("button");
+  btn.textContent = "Back";
+  btn.addEventListener("click", () => window.location.reload());
+  cardContainer.append(h1, p, btn);
+}
+
 startButton.addEventListener("click", () => {
   start.style.display = "none";
-  audio.muted = true;
+  music.muted = true;
+  releaseBalloons(25);
+
+  const invited = [...checkboxes].filter((c) => c.checked);
+  const total = checkboxes.length;
 
   setTimeout(() => {
-    if (
-      checkboxes[0].checked &&
-      checkboxes[1].checked &&
-      checkboxes[2].checked &&
-      checkboxes[3].checked
-    ) {
-      bday.play();
-      banyu.classList.add("banyu-keysha-ezar-luthfiyah");
-      keysha.classList.add("banyu-keysha-ezar-luthfiyah");
-      ezar.classList.add("banyu-keysha-ezar-luthfiyah");
-      zahara.classList.add("banyu-keysha-ezar-luthfiyah");
-      luthfiyah.classList.add("banyu-keysha-ezar-luthfiyah");
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Happy Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "selamat ulang tahun Zahara! Terima kasih sudah mengundang teman-temanmu ini yang waduh sekali kelakuannya. Semoga Zahara panjang umur, sehat selalu, dilancarkan rezekinya, bahagia dan sukses selalu. Aamiin...";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (
-      (checkboxes[0].checked &&
-        checkboxes[1].checked &&
-        checkboxes[2].checked) ||
-      (checkboxes[1].checked &&
-        checkboxes[2].checked &&
-        checkboxes[3].checked) ||
-      (checkboxes[0].checked && checkboxes[2].checked && checkboxes[3].checked)
-    ) {
-      bday.play();
-      banyu.classList.add("banyu-keysha-ezar-luthfiyah");
-      keysha.classList.add("banyu-keysha-ezar-luthfiyah");
-      ezar.classList.add("banyu-keysha-ezar-luthfiyah");
-      zahara.classList.add("banyu-keysha-ezar-luthfiyah");
-      luthfiyah.classList.add("banyu-keysha-ezar-luthfiyah");
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Why Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Teman-temanmu senang sekali karena mereka diundang ke ulang tahunnya Zahara. Tapi, salah satu temanmu yang tidak diundang sedang menangis di rumahnya karena tak diundang.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (
-      (checkboxes[0].checked && checkboxes[1].checked) ||
-      (checkboxes[0].checked && checkboxes[2].checked) ||
-      (checkboxes[0].checked && checkboxes[3].checked) ||
-      (checkboxes[1].checked && checkboxes[2].checked) ||
-      (checkboxes[1].checked && checkboxes[3].checked) ||
-      (checkboxes[2].checked && checkboxes[3].checked)
-    ) {
-      bday.play();
-      banyu.classList.add("banyu-keysha-ezar-luthfiyah");
-      keysha.classList.add("banyu-keysha-ezar-luthfiyah");
-      ezar.classList.add("banyu-keysha-ezar-luthfiyah");
-      zahara.classList.add("banyu-keysha-ezar-luthfiyah");
-      luthfiyah.classList.add("banyu-keysha-ezar-luthfiyah");
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Why!!! Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "2 temanmu senang sekali karena mereka diundang ke ulang tahunnya Zahara. Tapi, 2 temanmu yang lain sedang membicarakan kejelekanmu karena mereka tak diundang oleh Zahara.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (checkboxes[0].checked) {
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Awkward Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Banyu merasa senang diundang oleh Zahara. Tetapi karena mereka berdua sama-sama pendiam, suasananya menjadi cangung dan mereka berdua tidak tahu mau membicarakan apa. Ezar dan Keysha sedang bertarung di WWE. Luthfiyah sedang menonton anime.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (checkboxes[1].checked) {
-      bday.play();
-      keysha.classList.add("banyu-keysha-ezar-luthfiyah");
-      zahara.classList.add("banyu-keysha-ezar-luthfiyah");
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Paskibra Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Keysha merasa senang diundang oleh Zahara. Zahara bertanya sedikit tentang paskibra kepada Keysha. Tetapi lama-kelamaan Keysha malah melatih Zahara cara menjadi paskibra di taman. Zahara pun pingsan. Ezar sedang berenang. Banyu sedang nolep. Luthfiyah sedang menonton anime.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (checkboxes[2].checked) {
-      setTimeout(() => {
-        const cry = document.getElementById("cry");
-        const laugh = document.getElementById("laugh");
-        cry.play();
-        laugh.play();
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Bully Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Ezar merasa senang diundang oleh Zahara. Tiba-tiba ezar terpikirkan rencana jahat untuk membully Zahara. Zahara pun menangis dan mengadu mamah Uus. Banyu sedang nolep. Luthfiyah sedang menonton anime. Keysha sedang latihan paskibra.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else if (checkboxes[3].checked) {
-      bday.play();
-      zahara.classList.add("banyu-keysha-ezar-luthfiyah");
-      luthfiyah.classList.add("banyu-keysha-ezar-luthfiyah");
-      setTimeout(() => {
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Nobar Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Luthfiyah merasa senang diundang oleh Zahara. Tiba-tiba Luthfiyah mengajak Zahara untuk menonton anime bareng. Zahara pun mengiyakan. Banyu sedang nolep. Ezar sedang berenang. Keysha sedang latihan paskibra.";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
-    } else {
-      setTimeout(() => {
-        const cry = document.getElementById("cry");
-        cry.play();
-        kartuUcapan.style.display = "block";
-        const h1 = document.createElement("h1");
-        h1.textContent = "Sad Ending";
-        kartuUcapanContainer.append(h1);
-        const p = document.createElement("p");
-        p.textContent =
-          "Zahara kecewa dengan teman-temannya karena mereka sering membully Zahara. Zahara pun depresi dan menangis di kamarnya";
-        kartuUcapanContainer.append(p);
-        const btn = document.createElement("button");
-        btn.textContent = "Kembali";
-        kartuUcapanContainer.append(btn);
-        btn.addEventListener("click", () => {
-          window.location.reload();
-        });
-      }, 5000);
+    if (invited.length === 0) {
+      cry.play();
+      setTimeout(
+        () =>
+          showCard(
+            "Sad Ending",
+            "Nobody was invited... Ammu is celebrating alone. Go back and invite some friends!"
+          ),
+        5000
+      );
+      return;
     }
+    bday.play();
+    ammu.classList.add("dance");
+    invited.forEach((c) => imageFor(c).classList.add("dance"));
+    setTimeout(() => {
+      if (invited.length === total) {
+        showCard(
+          "Happy Ending",
+          "Happy 22nd birthday Ammu! Everyone came to celebrate you. Wishing you a long, healthy, happy and successful year ahead!"
+        );
+      } else {
+        showCard(
+          "Almost Happy Ending",
+          `${invited.length} of ${total} friends made it to the party! The rest are sulking at home because they weren't invited.`
+        );
+      }
+    }, 5000);
   }, 2000);
 });
 
-undangButton.addEventListener("click", () => {
-  kotakUndang.classList.toggle("kotak-undang-active");
-});
-undangButtonInBox.addEventListener("click", () => {
-  kotakUndang.classList.toggle("kotak-undang-active");
-});
+inviteButton.addEventListener("click", () => inviteBox.classList.toggle("kotak-undang-active"));
+inviteDoneButton.addEventListener("click", () => inviteBox.classList.toggle("kotak-undang-active"));
+
+// balloons rising up the screen
+function releaseBalloons(count) {
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * 95 + "vw";
+    b.style.background = colors[i % colors.length];
+    b.style.animationDuration = 4 + Math.random() * 4 + "s";
+    b.style.animationDelay = Math.random() * 2 + "s";
+    document.body.append(b);
+    b.addEventListener("animationend", () => b.remove());
+  }
+}
+
+// confetti trail behind the mouse / finger
+let lastConfetti = 0;
+function dropConfetti(x, y) {
+  const now = Date.now();
+  if (now - lastConfetti < 30) return; // limit how many pieces are made
+  lastConfetti = now;
+  for (let i = 0; i < 3; i++) {
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.style.left = x + "px";
+    c.style.top = y + "px";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+    c.style.setProperty("--spin", Math.random() * 720 + "deg");
+    document.body.append(c);
+    c.addEventListener("animationend", () => c.remove());
+  }
+}
+document.addEventListener("mousemove", (e) => dropConfetti(e.clientX, e.clientY));
+document.addEventListener(
+  "touchmove",
+  (e) => dropConfetti(e.touches[0].clientX, e.touches[0].clientY),
+  { passive: true }
+);

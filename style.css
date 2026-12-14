@@ -33,47 +33,19 @@ audio {
   position: absolute;
 }
 .party .container {
-  width: 22rem;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  width: min(40rem, 95vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
 }
 .party .container img {
-  width: 100%;
+  width: 18%;
+  margin: 1%;
   position: relative;
-  margin: auto;
 }
-.ezar {
+.friend {
   visibility: hidden;
-  transform: translateX(-3rem);
-  -webkit-transform: translateX(-3rem);
-  -moz-transform: translateX(-3rem);
-  -ms-transform: translateX(-3rem);
-  -o-transform: translateX(-3rem);
-}
-
-.keysha {
-  visibility: hidden;
-  transform: translateX(3rem);
-  -webkit-transform: translateX(3rem);
-  -moz-transform: translateX(3rem);
-  -ms-transform: translateX(3rem);
-  -o-transform: translateX(3rem);
-}
-.banyu {
-  visibility: hidden;
-  transform: translateX(3rem);
-  -webkit-transform: translateX(3rem);
-  -moz-transform: translateX(3rem);
-  -ms-transform: translateX(3rem);
-  -o-transform: translateX(3rem);
-}
-.luthfiyah {
-  visibility: hidden;
-  transform: translateX(-3rem);
-  -webkit-transform: translateX(-3rem);
-  -moz-transform: translateX(-3rem);
-  -ms-transform: translateX(-3rem);
-  -o-transform: translateX(-3rem);
 }
 .visible {
   visibility: visible;
@@ -200,8 +172,8 @@ audio {
   background-color: #fff;
 }
 
-.banyu-keysha-ezar-luthfiyah {
-  animation-name: banyu-keysha-ezar-luthfiyah;
+.dance {
+  animation-name: dance;
   animation-iteration-count: infinite;
   animation-duration: 0.5s;
   transition: none;
@@ -211,10 +183,50 @@ audio {
   -o-transition: none;
 }
 
-@keyframes banyu-keysha-ezar-luthfiyah {
+@keyframes dance {
   from {
   }
   to {
     top: -1rem;
+  }
+}
+
+.balloon {
+  position: fixed;
+  bottom: -120px;
+  width: 50px;
+  height: 65px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  z-index: 998;
+  pointer-events: none;
+  animation: balloon-rise linear forwards;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.4);
+}
+@keyframes balloon-rise {
+  to {
+    transform: translateY(calc(-100vh - 200px));
+  }
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confetti-fall 1.2s ease-in forwards;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--drift), 150px) rotate(var(--spin));
+    opacity: 0;
   }
 }
