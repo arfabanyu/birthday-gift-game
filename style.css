@@ -21,8 +21,10 @@ audio {
   z-index: 1;
 }
 .wrapper {
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
+  /* leave room for the banner so the top row isn't hidden behind it */
+  padding: 10rem 0 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
