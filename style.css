@@ -1,3 +1,7 @@
+:root {
+  /* size of each friend; same as before, only trimmed on very short screens */
+  --h: min(10rem, 24vw, 25vh);
+}
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +31,7 @@ audio {
   width: 100%;
   overflow: hidden;
   /* leave room for the banner so the top row isn't hidden behind it */
-  padding: 8.5rem 0 0.5rem;
+  padding: clamp(3rem, calc(100dvh - 2.5 * var(--h) - 9rem), 8.5rem) 0 0.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -38,13 +42,13 @@ audio {
   position: absolute;
 }
 .party .container {
-  --h: min(10rem, 24vw, 21vh);
   width: 95vw;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
   gap: 0.5rem min(1rem, 2vw);
+  margin-bottom: 0.75rem;
 }
 .party .container img {
   height: var(--h);
